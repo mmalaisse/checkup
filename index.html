@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CheckUp · your skin diary, shared with your dermatologist</title>
-<meta name="description" content="Student concept for L'Oréal Brandstorm 2027: a weekly photo and three questions, so your dermatologist sees what happens between two visits.">
+<title>CheckUp Passport · your dermatologist comes with you</title>
+<meta name="description" content="Student concept for L'Oréal Brandstorm 2027: a digital skin passport for people with a chronic skin condition who move or travel abroad.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C4DFF'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<div class="disclaimer"><div class="wrap"><b>Student project.</b> CheckUp is a concept made for L'Oréal Brandstorm 2027 (Politecnico di Milano). It is not a real product, not a medical device, and not affiliated with or endorsed by L'Oréal.</div></div>
+<div class="disclaimer"><div class="wrap"><b>Student project.</b> CheckUp Passport is a concept made for L'Oréal Brandstorm 2027 (Politecnico di Milano). It is not a real product, not a medical device, and not affiliated with or endorsed by L'Oréal.</div></div>
 
 <header class="nav">
  <div class="wrap">
-  <a class="logo" href="#top">check<b>up</b></a>
+  <a class="logo" href="#top">checkup <b>passport</b></a>
   <button class="menu" aria-label="Open menu" onclick="document.querySelector('.nav nav').classList.toggle('show')">Menu</button>
   <nav>
    <a href="#how">How it works</a>
    <a href="#doctors">For dermatologists</a>
-   <a href="#privacy">Privacy</a>
+   <a href="#pricing">Pricing</a>
    <a href="#faq">FAQ</a>
    <a class="btn primary" href="demo.html">Try the demo</a>
   </nav>
@@ -31,18 +31,18 @@
  <div class="neon"></div>
  <div class="wrap">
   <div>
-   <div class="kicker">For people with eczema or acne</div>
-   <h1>Your skin has a story. Bring it to your dermatologist.</h1>
-   <p class="lead">A photo and three questions a week. Before your next visit, your doctor sees how your skin really changed, not just how it looks that day.</p>
+   <div class="kicker">For students and expats with a skin condition</div>
+   <h1>You moved abroad. Your dermatologist comes with you.</h1>
+   <p class="lead">Your history, photos and routine in one record, translated into your doctor's language. Your own dermatologist answers from home. A local one steps in only if you need an exam.</p>
    <div class="ctas">
-    <a class="btn white" href="demo.html">Try your first check</a>
+    <a class="btn white" href="demo.html">Try a weekly check</a>
     <a class="btn ghost" href="#doctors">I'm a dermatologist</a>
    </div>
-   <div class="trust"><span>Data stays in the EU</span><span>No ads, no product sales</span><span>Free for patients</span></div>
+   <div class="trust"><span>Free to start</span><span>No ads, no product sales</span><span>Your own dermatologist stays in charge</span></div>
   </div>
   <div class="hero-img">
-   <img src="img/ph_progress.webp" alt="CheckUp progress screen: photos of week 1 and week 6, itching going down">
-   <img src="img/ph_home.webp" alt="CheckUp home screen: this week's check, photo and three questions">
+   <img src="img/passport/ph_passport.webp" alt="CheckUp Passport screen: skin history, photos and routine in one record">
+   <img src="img/passport/ph_home.webp" alt="CheckUp Passport home screen: this week's check">
   </div>
  </div>
 </section>
@@ -51,16 +51,20 @@
  <div class="wrap split">
   <div>
    <div class="kicker">The problem</div>
-   <h2>"How was the last month?"<br>"Okay-ish."</h2>
-   <p class="lead">With a chronic skin condition, most of the story happens between two visits: the flare at 2 am, the new detergent, the exam week. By the time you see your dermatologist, you have to tell three months from memory in a few minutes.</p>
-   <p class="lead">In Italy, a non-urgent public dermatology visit can take months to get. CheckUp makes sure that time isn't lost.</p>
+   <h2>New city, new water, new doctor</h2>
+   <p class="lead">Moving changes your skin's world. The water, the cold, the sun and the pollution are different. Your routine may stop working.</p>
+   <p class="lead">If a flare starts, you have to explain years of history to a stranger, in a language you may not speak well. Your usual dermatologist is far away and does not see what changed.</p>
   </div>
   <div class="card" style="padding:30px">
-   <div style="font-size:56px;font-weight:800;color:var(--v);line-height:1">2.2B</div>
-   <p style="color:var(--ink);font-weight:600;margin-top:6px">people live with a skin problem worldwide</p>
-   <div style="font-size:40px;font-weight:800;color:var(--v);line-height:1;margin-top:26px">50%</div>
-   <p style="color:var(--ink);font-weight:600;margin-top:6px">of people with eczema struggle with a negative self-image</p>
-   <p class="small" style="margin-top:20px">Source: L'Oréal Brandstorm 2027 brief.</p>
+   <div class="stat">281 million</div>
+   <p class="statp">international migrants</p>
+   <p class="small">Source: IOM, World Migration Report 2024</p>
+   <div class="stat" style="margin-top:26px">14 million</div>
+   <p class="statp">EU citizens live in another EU country</p>
+   <p class="small">Source: Eurostat, 2024</p>
+   <div class="stat" style="margin-top:26px">1.5 million</div>
+   <p class="statp">about 1.5 million Erasmus+ mobilities in 2024</p>
+   <p class="small">Source: European Commission</p>
   </div>
  </div>
 </section>
@@ -68,28 +72,57 @@
 <section id="how">
  <div class="wrap">
   <div class="kicker">How it works</div>
-  <h2>Two minutes a week, that's it</h2>
+  <h2>One record that follows you</h2>
+  <p class="lead">Meet Léa, 24, from Brussels. She has had eczema since childhood and spends an Erasmus year in Milan. Her usual dermatologist is Dr. Claes in Brussels. Her local relay is Dr. Bianchi in Milan. They are all fictional.</p>
   <div class="steps">
-   <div class="step"><img src="img/ph_photo.webp" alt="Guided photo screen" loading="lazy"><h3><span class="n">1</span>Photo</h3><p>The app guides angle and light, so this week's photo can be compared with last week's.</p></div>
-   <div class="step"><img src="img/ph_questions.webp" alt="Three questions screen" loading="lazy"><h3><span class="n">2</span>Three questions</h3><p>Itching, sleep, stress. Plus what changed: a new detergent, exams, cold weather.</p></div>
-   <div class="step"><img src="img/ph_progress.webp" alt="Progress screen" loading="lazy"><h3><span class="n">3</span>Progress</h3><p>You see your skin getting better. That's what keeps you going with the routine.</p></div>
-   <div class="step"><img src="img/ph_share.webp" alt="Share with your doctor screen" loading="lazy"><h3><span class="n">4</span>Share</h3><p>One tap before the visit. You decide what your dermatologist sees.</p></div>
+   <div class="step"><img src="img/passport/ph_passport.webp" alt="Passport screen" loading="lazy"><h3><span class="n">1</span>The passport</h3><p>History, photos and routine in one record. It is translated into the doctor's language.</p></div>
+   <div class="step"><img src="img/passport/ph_check.webp" alt="Weekly check screen with guided photo" loading="lazy"><h3><span class="n">2</span>The bridge</h3><p>A guided photo, three questions and what changed. Your own dermatologist answers remotely.</p></div>
+   <div class="step"><img src="img/passport/ph_routine.webp" alt="City routine screen" loading="lazy"><h3><span class="n">3</span>The routine</h3><p>Premium. A routine adapted to each city: water hardness, cold, sun, pollution. It stays inside limits set by your doctor.</p></div>
+   <div class="step"><img src="img/passport/ph_return.webp" alt="Back home report screen" loading="lazy"><h3><span class="n">4</span>Back home</h3><p>A report of your stay goes to your usual dermatologist.</p></div>
+  </div>
+
+  <h3 style="margin-top:64px;font-size:24px">Inside the bridge</h3>
+  <p class="lead">Every week, Léa sends a guided photo and answers three questions: itch, sleep and stress. She adds what changed. The AI prepares the rest.</p>
+  <div class="steps three">
+   <div class="step"><img src="img/passport/ph_check.webp" alt="Guided photo and three questions" loading="lazy"><h3><span class="n">a</span>Send</h3><p>A guided photo, itch, sleep, stress, and what changed this week.</p></div>
+   <div class="step"><img src="img/passport/ph_summary.webp" alt="AI summary, urgency level and translation" loading="lazy"><h3><span class="n">b</span>Prepare</h3><p>The AI writes a summary, suggests an urgency level and translates it. It never diagnoses.</p></div>
+   <div class="step"><img src="img/passport/ph_reply.webp" alt="Reply from the dermatologist" loading="lazy"><h3><span class="n">c</span>Answer</h3><p>Dr. Claes replies with written advice, a video call, or a referral.</p></div>
   </div>
   <div style="margin-top:44px"><a class="btn primary" href="demo.html">Try the weekly check now</a></div>
+ </div>
+</section>
+
+<section class="light" id="urgency">
+ <div class="wrap split">
+  <div>
+   <div class="kicker">Urgency levels</div>
+   <h2>Know how fast to act</h2>
+   <p class="lead">With every check, the AI suggests one of three levels. It is a suggestion. Your dermatologist decides.</p>
+   <div class="levels">
+    <div class="lvl l1"><b>Can wait</b><p>Nothing urgent. Your doctor sees it in the next reply.</p></div>
+    <div class="lvl l2"><b>This week</b><p>Your doctor looks at it soon. You may get a video call or a referral.</p></div>
+    <div class="lvl l3"><b>Today, go locally</b><p>You see a doctor near you. The app shows emergency numbers and your record in the local language.</p></div>
+   </div>
+   <p class="lead" style="font-size:15px">If an exam is needed, a local dermatologist in the network, like Dr. Bianchi in Milan, receives your record already translated.</p>
+  </div>
+  <div class="duo">
+   <img src="img/passport/ph_urgent.webp" alt="Urgent screen: Today, go locally, with emergency numbers" loading="lazy">
+   <img src="img/passport/itview.webp" alt="The record translated into Italian for Dr. Bianchi" loading="lazy">
+  </div>
  </div>
 </section>
 
 <section class="dark" id="doctors">
  <div class="neon" style="opacity:.6"></div>
  <div class="wrap split" style="position:relative">
-  <div><img src="img/laptop.webp" alt="CheckUp dashboard for dermatologists: symptom timeline, comparable photos and a summary to review" loading="lazy"></div>
+  <div><img src="img/passport/laptop.webp" alt="Dermatologist dashboard: patient record, summary and urgency level" loading="lazy"></div>
   <div>
    <div class="kicker">For dermatologists</div>
-   <h2>The whole story, before the patient walks in</h2>
-   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-6"/></svg></div><div><h3>Timeline</h3><p>Flares, itch and sleep since the last visit, with what the patient noted.</p></div></div>
-   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div><div><h3>Comparable photos</h3><p>Same angle, same light, week after week. Flares are marked.</p></div></div>
-   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><div><h3>Summary to review</h3><p>Prepared only from what the patient entered. You check it and you decide.</p></div></div>
-   <p class="lead" style="font-size:15px">You invite your patients with a QR card at the visit. The dashboard works next to your current software, with PDF export.</p>
+   <h2>Your patients travel. Your care can follow.</h2>
+   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-6"/></svg></div><div><h3>The full record</h3><p>History, comparable photos and the patient's weekly answers, in one place.</p></div></div>
+   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div><div><h3>Summary and urgency level</h3><p>Prepared from what the patient entered. You check it, you decide.</p></div></div>
+   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><div><h3>Reply your way</h3><p>Written advice, a video call or a referral. You set the price of a paid act.</p></div></div>
+   <p class="lead" style="font-size:15px">The routine stays inside the limits you set. At the end of the stay, you receive a report.</p>
   </div>
  </div>
 </section>
@@ -97,29 +130,42 @@
 <section class="light" id="privacy">
  <div class="wrap">
   <div class="kicker">Our promises</div>
-  <h2>What CheckUp will never do</h2>
+  <h2>What CheckUp Passport will never do</h2>
   <div class="cards">
-   <div class="card"><div class="x">&#10005;</div><h3>Make a diagnosis</h3><p>Only your doctor diagnoses and prescribes. If something looks worrying, the app tells you to call them.</p></div>
-   <div class="card"><div class="x">&#10005;</div><h3>Sell you products</h3><p>No product suggestions in the app. Your routine comes from your doctor, whatever the brand.</p></div>
-   <div class="card"><div class="x">&#10005;</div><h3>Share without consent</h3><p>Only your own dermatologist can see what you choose to share. No ads. Stop sharing anytime.</p></div>
-   <div class="card"><div class="x">&#10005;</div><h3>Work only on light skin</h3><p>Built to be tested on all skin types (phototypes I to VI) with dermatologists.</p></div>
-  </div>
-  <div class="open">
-   <span class="pill">Free for patients and doctors</span><span class="pill">Works on cheap phones, low data</span><span class="pill">Several languages and voice notes</span><span class="pill">Pharmacists can help you sign up</span>
+   <div class="card"><div class="x">&#10005;</div><h3>Make a diagnosis</h3><p>The AI prepares a summary. Only a doctor diagnoses.</p></div>
+   <div class="card"><div class="x">&#10005;</div><h3>Prescribe</h3><p>Treatment comes from your dermatologist, never from the AI.</p></div>
+   <div class="card"><div class="x">&#10005;</div><h3>Sell or recommend products</h3><p>No product is ever recommended. Your routine stays inside limits set by your doctor.</p></div>
+   <div class="card"><div class="x">&#10005;</div><h3>Share without consent</h3><p>You choose who sees your record. You can stop sharing at any time.</p></div>
   </div>
  </div>
 </section>
 
-<section id="faq">
+<section id="pricing">
+ <div class="wrap">
+  <div class="kicker">Pricing</div>
+  <h2>Proposed prices, to test</h2>
+  <p class="lead">These prices are a proposal. We would test them with students and dermatologists before anything is final.</p>
+  <div class="cards three">
+   <div class="card price"><h3>Free</h3><div class="amount">0 €</div>
+    <ul><li>Skin passport</li><li>Weekly check</li><li>AI summary</li><li>Urgency level</li><li>Translation</li><li>Sharing with your dermatologist</li></ul></div>
+   <div class="card price feat-card"><h3>Premium</h3><div class="amount">4.99 €<span>/month</span></div>
+    <ul><li>City routine</li><li>Local dermatologist who speaks your language</li><li>Booking</li><li>Multi-city mode</li><li>6 months free for ESN members</li></ul></div>
+   <div class="card price"><h3>Pay per act</h3><div class="amount">Set by the doctor</div>
+    <ul><li>Photo review or video call</li><li>The price is set by the doctor</li><li>CheckUp takes a commission</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="light" id="faq">
  <div class="wrap">
   <div class="kicker">FAQ</div>
   <h2>Questions people ask</h2>
   <div style="margin-top:30px">
-   <details><summary>Is CheckUp a real app?</summary><p>Not yet. It is a student concept for L'Oréal Brandstorm 2027. The <a href="demo.html">demo</a> works in your browser so you can see the idea, but it does not send anything to a doctor.</p></details>
-   <details><summary>Does the app tell me what I have?</summary><p>No. CheckUp never makes a diagnosis. It keeps a diary of your skin and shares it with your dermatologist, who decides. If you report warning signs, it tells you to call your doctor.</p></details>
-   <details><summary>Who can see my photos?</summary><p>Only the dermatologist who invited you, and only what you choose to share. In the demo, your photo never leaves your browser.</p></details>
-   <details><summary>Why is it free?</summary><p>In our proposal, L'Oréal Dermatological Beauty pays for it, like other programmes it runs for dermatologists. In return the app sells nothing: no ads and no product suggestions.</p></details>
-   <details><summary>Which conditions does it cover?</summary><p>We start with eczema (atopic dermatitis) and acne, for people already followed by a dermatologist. Other conditions would come later.</p></details>
+   <details><summary>Is CheckUp Passport a real app?</summary><p>No. It is a student concept for L'Oréal Brandstorm 2027. The <a href="demo.html">demo</a> works in your browser so you can see the idea. It does not send anything to a doctor.</p></details>
+   <details><summary>Does it diagnose?</summary><p>No. The AI prepares a summary, suggests an urgency level and translates. Your dermatologist decides. If you report warning signs, the app points you to local help.</p></details>
+   <details><summary>Can my dermatologist in Belgium advise me in Italy?</summary><p>Under EU Directive 2011/24/EU, telemedicine is considered provided in the country where the doctor is established. Rules on licensing still vary. This concept would need legal review.</p></details>
+   <details><summary>Who sees my photos?</summary><p>You and the people you choose: your own dermatologist, and a local dermatologist only if an exam is needed. In the demo, your photo never leaves your browser.</p></details>
+   <details><summary>Why is it free?</summary><p>The core is free: passport, weekly check, AI summary, urgency level, translation and sharing. In our proposal, revenue would come from Premium and from a commission on paid acts. The app sells no products and shows no ads.</p></details>
   </div>
  </div>
 </section>
@@ -134,9 +180,9 @@
 
 <footer>
  <div class="wrap">
-  <div><div class="logo" style="color:#fff">check<b style="color:var(--lav)">up</b></div>
-  <p style="margin-top:10px">Student concept for L'Oréal Brandstorm 2027, Strategy &amp; Marketing course, Politecnico di Milano. Not a real product, not a medical device, not affiliated with L'Oréal. Giulia, Dr. Rossi and all patients shown are fictional. Skin images are computer-generated.</p></div>
-  <div><a href="#how">How it works</a><br><a href="#doctors">For dermatologists</a><br><a href="#privacy">Privacy</a><br><a href="demo.html">Demo</a></div>
+  <div><div class="logo" style="color:#fff">checkup <b style="color:var(--lav)">passport</b></div>
+  <p style="margin-top:10px">Student concept for L'Oréal Brandstorm 2027, Strategy &amp; Marketing course, Politecnico di Milano. Not a real product, not a medical device, not affiliated with L'Oréal. Léa, Dr. Claes, Dr. Bianchi and all people shown are fictional. Skin images are computer-generated.</p></div>
+  <div><a href="#how">How it works</a><br><a href="#doctors">For dermatologists</a><br><a href="#pricing">Pricing</a><br><a href="demo.html">Demo</a></div>
  </div>
 </footer>
 </body>

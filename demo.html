@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CheckUp demo · your weekly check</title>
+<title>CheckUp Passport demo · your weekly check abroad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -13,17 +13,17 @@
 <div class="disclaimer"><div class="wrap"><b>Demo of a student concept.</b> Nothing you enter leaves this browser. This is not a medical device and gives no medical advice.</div></div>
 <header class="nav">
  <div class="wrap">
-  <a class="logo" href="index.html">check<b>up</b></a>
+  <a class="logo" href="index.html">checkup <b>passport</b></a>
   <button class="menu" aria-label="Open menu" onclick="document.querySelector('.nav nav').classList.toggle('show')">Menu</button>
-  <nav><a href="index.html#how">How it works</a><a href="index.html#doctors">For dermatologists</a><a href="index.html#privacy">Privacy</a></nav>
+  <nav><a href="index.html#how">How it works</a><a href="index.html#doctors">For dermatologists</a><a href="index.html#pricing">Pricing</a></nav>
  </div>
 </header>
 
 <section class="light" style="padding-top:56px">
  <div class="wrap">
   <div class="kicker">Demo · your weekly check</div>
-  <h2>Hi! Let's do this week's check</h2>
-  <p class="lead">About two minutes. Your doctor in this demo is Dr. Rossi (fictional).</p>
+  <h2>Hi Léa! Let's do this week's check</h2>
+  <p class="lead">About two minutes. In this demo, your usual dermatologist is Dr. Claes in Brussels. All people are fictional.</p>
 
   <div class="demo-shell">
    <div class="panel" id="panel">
@@ -31,10 +31,18 @@
 
     <!-- STEP 1 -->
     <div id="s1">
-     <div class="kicker">Step 1 of 3 · Photo</div>
-     <h3 style="font-size:22px;margin-top:6px">Which area are you checking?</h3>
+     <div class="kicker">Step 1 of 3 · Where are you?</div>
+     <h3 style="font-size:22px;margin-top:6px">Your city</h3>
+     <div class="chips" id="cities">
+      <button class="chip on" data-v="Milan">Milan</button><button class="chip" data-v="Madrid">Madrid</button><button class="chip" data-v="Lisbon">Lisbon</button><button class="chip" data-v="Berlin">Berlin</button>
+     </div>
+     <h3 style="margin-top:22px">Your doctor's language</h3>
+     <div class="chips" id="langs">
+      <button class="chip on" data-v="fr">French</button><button class="chip" data-v="nl">Dutch</button><button class="chip" data-v="en">English</button><button class="chip" data-v="it">Italian</button>
+     </div>
+     <h3 style="margin-top:22px">Which area are you checking?</h3>
      <div class="chips" id="areas">
-      <button class="chip on">Left cheek</button><button class="chip">Right cheek</button><button class="chip">Elbows</button><button class="chip">Hands</button><button class="chip">Neck</button>
+      <button class="chip on" data-i="0">Face</button><button class="chip" data-i="1">Elbows</button><button class="chip" data-i="2">Hands</button><button class="chip" data-i="3">Neck</button><button class="chip" data-i="4">Legs</button>
      </div>
      <div class="viewer" id="viewer"><span id="viewerTxt">Put the area inside the oval, in daylight,<br>about 30 cm from the camera.</span><div class="oval"></div></div>
      <div class="badges" id="badges"></div>
@@ -42,67 +50,74 @@
       <label class="btn line" style="cursor:pointer">Take or choose a photo<input type="file" accept="image/*" capture="environment" id="file" hidden></label>
       <div style="display:flex;gap:10px"><button class="btn line" id="skip">Skip photo</button><button class="btn primary" id="next1" disabled>Next</button></div>
      </div>
-     <p class="note">Your photo is only shown here. It is never uploaded.</p>
+     <p class="note">Your photo is only shown here. It never leaves this device.</p>
     </div>
 
     <!-- STEP 2 -->
     <div id="s2" class="hidden">
-     <div class="kicker">Step 2 of 3 · Three questions</div>
-     <h3 style="font-size:22px;margin-top:6px">How was your week?</h3>
-     <div class="slider"><div class="top">Itching <span id="itchV">5/10</span></div><input type="range" min="0" max="10" value="5" id="itch"><div class="ends"><span>Barely</span><span>Constant</span></div></div>
-     <div class="slider"><div class="top">Sleep <span id="sleepV">5/10</span></div><input type="range" min="0" max="10" value="5" id="sleep"><div class="ends"><span>Woke up a lot</span><span>Slept well</span></div></div>
-     <div class="slider"><div class="top">Stress <span id="stressV">5/10</span></div><input type="range" min="0" max="10" value="5" id="stress"><div class="ends"><span>Calm</span><span>Very stressed</span></div></div>
-     <h3 style="margin-top:26px">Anything different this week?</h3>
+     <div class="kicker">Step 2 of 3 · How was your week?</div>
+     <h3 style="font-size:22px;margin-top:6px">Three questions</h3>
+     <div class="slider"><div class="top">Itch <span id="itchV">5/10</span></div><input type="range" min="0" max="10" value="5" id="itch" aria-label="Itch"><div class="ends"><span>Barely</span><span>Constant</span></div></div>
+     <div class="slider"><div class="top">Sleep <span id="sleepV">5/10</span></div><input type="range" min="0" max="10" value="5" id="sleep" aria-label="Sleep"><div class="ends"><span>Woke up a lot</span><span>Slept well</span></div></div>
+     <div class="slider"><div class="top">Stress <span id="stressV">5/10</span></div><input type="range" min="0" max="10" value="5" id="stress" aria-label="Stress"><div class="ends"><span>Calm</span><span>Very stressed</span></div></div>
+     <h3 style="margin-top:26px">What changed this week?</h3>
      <div class="chips" id="changes">
-      <button class="chip">New detergent</button><button class="chip">Exams</button><button class="chip">Cold weather</button><button class="chip">Sport</button><button class="chip">Skipped cream</button><button class="chip">New food</button>
-      <button class="chip warn">Fever</button><button class="chip warn">Oozing skin</button><button class="chip warn">Spreading fast</button>
+      <button class="chip" data-i="0">New city water</button><button class="chip" data-i="1">Cold weather</button><button class="chip" data-i="2">Exams</button><button class="chip" data-i="3">New food</button><button class="chip" data-i="4">Travel</button>
+      <button class="chip warn" data-i="5">Fever</button><button class="chip warn" data-i="6">Oozing skin</button><button class="chip warn" data-i="7">Spreading fast</button>
      </div>
      <textarea id="note" placeholder="Anything else? (optional) e.g. worse at night, mostly on the elbows"></textarea>
      <div class="row-btns"><button class="btn line" id="back2">Back</button><button class="btn primary" id="next2">Next</button></div>
     </div>
 
-    <!-- RED FLAG -->
-    <div id="rf" class="hidden">
-     <div class="redflag">
-      <div class="kicker">Please call your doctor</div>
-      <h3 style="font-size:26px;margin-top:6px">This doesn't look like your usual flare</h3>
-      <p style="margin-top:12px" id="rfText"></p>
-      <p style="margin-top:12px">CheckUp can't tell what it is. Your dermatologist can.</p>
-      <div class="row-btns" style="justify-content:flex-start">
-       <a class="btn rose" href="#" onclick="alert('In the real app this would call Dr. Rossi\'s practice. This is a demo.');return false">Call Dr. Rossi</a>
-       <span class="btn line" style="cursor:default">Closed? Call 112 or the guardia medica</span>
-      </div>
-      <p class="note">CheckUp never makes a diagnosis. These alerts follow simple rules written with dermatologists.</p>
+    <!-- TODAY, GO LOCALLY -->
+    <div id="today" class="hidden">
+     <div class="sos">
+      <div class="kicker">Today, go locally</div>
+      <h3>See a doctor near you today</h3>
+      <p style="margin-top:12px">The AI suggests this level. Your doctor decides. When in doubt, the app picks the higher level.</p>
+      <a class="tel" href="tel:112"><span>112</span><small>EU emergency number<br>free, 24/7</small></a>
+      <a class="tel" id="tel116" href="tel:116117"><span>116117</span><small>Non-urgent medical care,<br>doctor on call (Lombardy)</small></a>
+      <p class="er" id="erText"></p>
+      <button class="btn line" id="showLocal" style="margin-top:18px">Show my record in Italian</button>
+      <div class="tr-box hidden" id="localRec"></div>
+      <p class="note"><b>Dr. Claes has been told (demo).</b> Nothing was really sent.</p>
      </div>
-     <div class="row-btns"><button class="btn line" id="backRf">Change my answers</button><button class="btn primary" id="contRf">Continue to my summary</button></div>
+     <div class="row-btns"><button class="btn line" id="backToday">Change my answers</button><button class="btn primary" id="contToday">See my full summary</button></div>
     </div>
 
     <!-- STEP 3 -->
     <div id="s3" class="hidden">
-     <div class="kicker">Step 3 of 3 · Share</div>
-     <h3 style="font-size:22px;margin-top:6px">Ready for your visit</h3>
-     <div class="summary-box"><div class="kicker" style="font-size:11px">This week</div><ul id="sumList"></ul><div id="sumPhoto" style="margin-top:12px"></div></div>
-     <h3 style="margin-top:22px">What Dr. Rossi will see</h3>
-     <label class="toggle">Photo<input type="checkbox" id="tPhoto" checked></label>
-     <label class="toggle">Weekly answers<input type="checkbox" id="tAns" checked></label>
-     <label class="toggle">My note<input type="checkbox" id="tNote"></label>
-     <div class="doc-view" id="docView"></div>
-     <div class="row-btns"><button class="btn line" id="back3">Back</button><button class="btn primary" id="save">Save this week</button></div>
+     <div class="kicker">Step 3 of 3 · Ready to send</div>
+     <h3 style="font-size:22px;margin-top:6px">Your record for Dr. Claes</h3>
+     <div style="margin-top:14px"><span class="urg l1" id="urgBadge"></span></div>
+     <p class="small" id="urgWhy" style="margin-top:8px"></p>
+     <p class="small"><b>AI suggestion, your doctor decides.</b></p>
+     <div class="summary-box"><div class="kicker" style="font-size:11px">Summary in English</div><p id="sumEn" style="margin-top:8px;font-size:14.5px"></p><div id="sumPhoto" style="margin-top:12px"></div></div>
+     <div class="tr-box"><div class="lab" id="trLab"></div><p id="sumTr"></p></div>
+     <p class="small" style="margin-top:8px">Automatic translation, original kept.</p>
+     <div class="row-btns"><button class="btn line" id="back3">Back</button><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn line" id="save">Save this week</button><button class="btn primary" id="send">Send to Dr. Claes</button></div></div>
+     <p class="note" id="sentMsg"></p>
      <p class="note" id="saved"></p>
     </div>
    </div>
 
    <aside class="side">
     <div class="panel">
-     <h3>Your progress</h3>
-     <p class="small">Itching over the weeks you saved (this browser only).</p>
+     <h3>Your itch over time</h3>
+     <p class="small">Itch over the weeks you saved (this browser only).</p>
      <svg class="chart" id="chart" viewBox="0 0 320 170" preserveAspectRatio="none"></svg>
      <p class="small" id="chartTxt"></p>
-     <div class="row-btns" style="margin-top:14px"><button class="btn line" id="example" style="height:42px;font-size:13px">Load Giulia's 6 weeks</button><button class="btn line" id="clear" style="height:42px;font-size:13px">Clear my data</button></div>
+     <div class="row-btns" style="margin-top:14px"><button class="btn line" id="example" style="height:42px;font-size:13px">Load Léa's example weeks</button><button class="btn line" id="clear" style="height:42px;font-size:13px">Clear my data</button></div>
     </div>
     <div class="panel" style="margin-top:20px">
      <h3>How this demo works</h3>
-     <p class="small" style="margin-top:6px">The light check reads the brightness of your photo. The red-flag rule is: itching 8/10 or more together with fever, oozing skin or a fast-spreading rash. Saved weeks stay in your browser's storage until you clear them.</p>
+     <p class="small" style="margin-top:6px">The light check reads the brightness of your photo. The urgency level follows a simple rule:</p>
+     <ul class="small" style="margin:8px 0 0 18px">
+      <li>A warning chip (fever, oozing skin, spreading fast) together with itch 7 or more: <b>Today, go locally</b>.</li>
+      <li>A warning chip alone, or itch 8 or more: <b>This week</b>.</li>
+      <li>Otherwise: <b>Can wait</b>.</li>
+     </ul>
+     <p class="small" style="margin-top:8px">If in doubt, the higher level. The translation uses fixed sentence templates, not real AI. Saved weeks stay in your browser's storage until you clear them.</p>
     </div>
    </aside>
   </div>
@@ -110,35 +125,111 @@
 </section>
 
 <footer>
- <div class="wrap"><p>CheckUp is a student concept for L'Oréal Brandstorm 2027 (Politecnico di Milano). Not a real product, not a medical device, not affiliated with L'Oréal. Dr. Rossi and Giulia are fictional.</p><a href="index.html">Back to home</a></div>
+ <div class="wrap"><p>CheckUp Passport is a student concept for L'Oréal Brandstorm 2027 (Politecnico di Milano). Not a real product, not a medical device, not affiliated with L'Oréal. Léa, Dr. Claes and Dr. Bianchi are fictional.</p><a href="index.html">Back to home</a></div>
 </footer>
 
 <script>
 const $ = (s) => document.querySelector(s);
-const state = { area: "Left cheek", photo: null, light: null, changes: new Set() };
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const KEY = "checkup-passport-weeks";
 const store = {
-  get() { try { return JSON.parse(localStorage.getItem("checkup-weeks") || "[]"); } catch (e) { return []; } },
-  set(v) { try { localStorage.setItem("checkup-weeks", JSON.stringify(v)); return true; } catch (e) { return false; } },
+  get() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } },
 };
 let memWeeks = store.get();
 
+const LANG_NAME = { fr: "French", nl: "Dutch", en: "English", it: "Italian", es: "Spanish", pt: "Portuguese", de: "German" };
+const CITY_LANG = { Milan: "it", Madrid: "es", Lisbon: "pt", Berlin: "de" };
+const state = { city: "Milan", lang: "fr", area: 0, photo: null, light: null, changes: new Set(), level: 1 };
+
+// Fixed templates. Index order matches the chips in the page.
+const T = {
+  en: {
+    areas: ["Face", "Elbows", "Hands", "Neck", "Legs"],
+    changes: ["New city water", "Cold weather", "Exams", "New food", "Travel", "Fever", "Oozing skin", "Spreading fast"],
+    levels: ["Can wait", "This week", "Today, go locally"],
+    area: "Affected area: {x}.", scores: "Itch: {i}/10. Sleep: {s}/10. Stress: {t}/10.",
+    chg: "Changes this week: {x}.", noChg: "No changes reported.", note: "Patient note (original): {x}",
+    photo: "Photo attached.", noPhoto: "No photo this week.", urg: "Urgency level suggested by the AI (the doctor decides): {x}.",
+    foot: "This summary is not a diagnosis.", head: "Summary of the week",
+  },
+  fr: {
+    areas: ["Visage", "Coudes", "Mains", "Cou", "Jambes"],
+    changes: ["Eau de la nouvelle ville", "Temps froid", "Examens", "Nouvel aliment", "Voyage", "Fièvre", "Peau qui suinte", "Extension rapide"],
+    levels: ["Peut attendre", "Cette semaine", "Aujourd'hui, consulter sur place"],
+    area: "Zone concernée : {x}.", scores: "Démangeaisons : {i}/10. Sommeil : {s}/10. Stress : {t}/10.",
+    chg: "Changements cette semaine : {x}.", noChg: "Aucun changement signalé.", note: "Note du patient (original) : {x}",
+    photo: "Photo jointe.", noPhoto: "Pas de photo cette semaine.", urg: "Niveau d'urgence suggéré par l'IA (le médecin décide) : {x}.",
+    foot: "Ce résumé n'est pas un diagnostic.", head: "Résumé de la semaine",
+  },
+  nl: {
+    areas: ["Gezicht", "Ellebogen", "Handen", "Nek", "Benen"],
+    changes: ["Water in de nieuwe stad", "Koud weer", "Examens", "Nieuw voedsel", "Reis", "Koorts", "Vochtige huid", "Verspreidt zich snel"],
+    levels: ["Kan wachten", "Deze week", "Vandaag, lokaal naar een arts"],
+    area: "Betrokken zone: {x}.", scores: "Jeuk: {i}/10. Slaap: {s}/10. Stress: {t}/10.",
+    chg: "Veranderingen deze week: {x}.", noChg: "Geen veranderingen gemeld.", note: "Notitie van de patiënt (origineel): {x}",
+    photo: "Foto bijgevoegd.", noPhoto: "Geen foto deze week.", urg: "Door de AI voorgesteld urgentieniveau (de arts beslist): {x}.",
+    foot: "Deze samenvatting is geen diagnose.", head: "Samenvatting van de week",
+  },
+  it: {
+    areas: ["Viso", "Gomiti", "Mani", "Collo", "Gambe"],
+    changes: ["Acqua della nuova città", "Freddo", "Esami", "Nuovo cibo", "Viaggio", "Febbre", "Pelle che trasuda", "Si estende rapidamente"],
+    levels: ["Può aspettare", "Questa settimana", "Oggi, rivolgersi a un medico in zona"],
+    area: "Zona interessata: {x}.", scores: "Prurito: {i}/10. Sonno: {s}/10. Stress: {t}/10.",
+    chg: "Cambiamenti questa settimana: {x}.", noChg: "Nessun cambiamento segnalato.", note: "Nota del paziente (originale): {x}",
+    photo: "Foto allegata.", noPhoto: "Nessuna foto questa settimana.", urg: "Livello di urgenza suggerito dall'IA (decide il medico): {x}.",
+    foot: "Questo riassunto non è una diagnosi.", head: "Riassunto della settimana",
+  },
+  es: {
+    areas: ["Cara", "Codos", "Manos", "Cuello", "Piernas"],
+    changes: ["Agua de la nueva ciudad", "Frío", "Exámenes", "Comida nueva", "Viaje", "Fiebre", "Piel que supura", "Se extiende rápido"],
+    levels: ["Puede esperar", "Esta semana", "Hoy, acudir a un médico local"],
+    area: "Zona afectada: {x}.", scores: "Picor: {i}/10. Sueño: {s}/10. Estrés: {t}/10.",
+    chg: "Cambios esta semana: {x}.", noChg: "Ningún cambio indicado.", note: "Nota del paciente (original): {x}",
+    photo: "Foto adjunta.", noPhoto: "Sin foto esta semana.", urg: "Nivel de urgencia sugerido por la IA (decide el médico): {x}.",
+    foot: "Este resumen no es un diagnóstico.", head: "Resumen de la semana",
+  },
+  pt: {
+    areas: ["Rosto", "Cotovelos", "Mãos", "Pescoço", "Pernas"],
+    changes: ["Água da nova cidade", "Frio", "Exames", "Comida nova", "Viagem", "Febre", "Pele com exsudado", "Espalha-se rapidamente"],
+    levels: ["Pode esperar", "Esta semana", "Hoje, procurar atendimento local"],
+    area: "Zona afetada: {x}.", scores: "Comichão: {i}/10. Sono: {s}/10. Stress: {t}/10.",
+    chg: "Mudanças esta semana: {x}.", noChg: "Nenhuma mudança indicada.", note: "Nota do paciente (original): {x}",
+    photo: "Foto anexada.", noPhoto: "Sem foto esta semana.", urg: "Nível de urgência sugerido pela IA (o médico decide): {x}.",
+    foot: "Este resumo não é um diagnóstico.", head: "Resumo da semana",
+  },
+  de: {
+    areas: ["Gesicht", "Ellenbogen", "Hände", "Hals", "Beine"],
+    changes: ["Wasser der neuen Stadt", "Kaltes Wetter", "Prüfungen", "Neue Nahrung", "Reise", "Fieber", "Nässende Haut", "Breitet sich schnell aus"],
+    levels: ["Kann warten", "Diese Woche", "Heute, vor Ort Hilfe suchen"],
+    area: "Betroffene Stelle: {x}.", scores: "Juckreiz: {i}/10. Schlaf: {s}/10. Stress: {t}/10.",
+    chg: "Veränderungen diese Woche: {x}.", noChg: "Keine Veränderungen angegeben.", note: "Notiz des Patienten (Original): {x}",
+    photo: "Foto beigefügt.", noPhoto: "Kein Foto diese Woche.", urg: "Von der KI vorgeschlagene Dringlichkeit (der Arzt entscheidet): {x}.",
+    foot: "Diese Zusammenfassung ist keine Diagnose.", head: "Zusammenfassung der Woche",
+  },
+};
+
 function show(id) {
-  ["s1", "s2", "rf", "s3"].forEach((s) => $("#" + s).classList.toggle("hidden", s !== id));
-  const step = { s1: 1, s2: 2, rf: 2, s3: 3 }[id];
+  ["s1", "s2", "today", "s3"].forEach((s) => $("#" + s).classList.toggle("hidden", s !== id));
+  const step = { s1: 1, s2: 2, today: 2, s3: 3 }[id];
   document.querySelectorAll(".progress-bar i").forEach((b, i) => b.classList.toggle("on", i < step));
   $("#panel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// chips
-$("#areas").addEventListener("click", (e) => {
-  if (!e.target.matches(".chip")) return;
-  document.querySelectorAll("#areas .chip").forEach((c) => c.classList.remove("on"));
-  e.target.classList.add("on"); state.area = e.target.textContent;
-});
+function single(sel, fn) {
+  $(sel).addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    document.querySelectorAll(sel + " .chip").forEach((c) => c.classList.remove("on"));
+    b.classList.add("on"); fn(b);
+  });
+}
+single("#cities", (b) => (state.city = b.dataset.v));
+single("#langs", (b) => (state.lang = b.dataset.v));
+single("#areas", (b) => (state.area = +b.dataset.i));
 $("#changes").addEventListener("click", (e) => {
-  if (!e.target.matches(".chip")) return;
-  e.target.classList.toggle("on");
-  const t = e.target.textContent; state.changes.has(t) ? state.changes.delete(t) : state.changes.add(t);
+  const b = e.target.closest(".chip"); if (!b) return;
+  b.classList.toggle("on");
+  const i = +b.dataset.i; state.changes.has(i) ? state.changes.delete(i) : state.changes.add(i);
 });
 
 // photo + light check
@@ -156,9 +247,10 @@ $("#file").addEventListener("change", (e) => {
     $("#viewer").querySelectorAll("img").forEach((n) => n.remove());
     $("#viewerTxt").classList.add("hidden");
     $("#viewer").prepend(Object.assign(document.createElement("img"), { src: url, alt: "Your photo" }));
-    $("#badges").innerHTML = state.light === "ok"
-      ? '<span class="badge">Light OK</span><span class="badge">Ready to compare with last week</span>'
-      : `<span class="badge bad">${state.light === "dark" ? "Too dark: try near a window" : "Too bright: avoid direct sun"}</span>`;
+    $("#badges").innerHTML = (state.light === "ok"
+      ? '<span class="badge">Light OK</span>'
+      : `<span class="badge bad">${state.light === "dark" ? "Too dark" : "Too bright"}</span>`)
+      + '<span class="badge">Photo ready, stays on this device</span>';
     $("#next1").disabled = false;
   };
   im.src = url;
@@ -169,56 +261,91 @@ $("#next1").onclick = () => show("s2");
 // sliders
 ["itch", "sleep", "stress"].forEach((k) => $("#" + k).addEventListener("input", (e) => ($("#" + k + "V").textContent = e.target.value + "/10")));
 $("#back2").onclick = () => show("s1");
-$("#next2").onclick = () => {
-  const itch = +$("#itch").value;
-  const warn = ["Fever", "Oozing skin", "Spreading fast"].filter((w) => state.changes.has(w));
-  if (itch >= 8 && warn.length) {
-    $("#rfText").innerHTML = `You said itching is <b>${itch}/10</b> and you ticked <b>${warn.join("</b> and <b>").toLowerCase()}</b>.`;
-    show("rf");
-  } else buildSummary();
-};
-$("#backRf").onclick = () => show("s2");
-$("#contRf").onclick = () => buildSummary();
 
 function answers() {
   return { itch: +$("#itch").value, sleep: +$("#sleep").value, stress: +$("#stress").value,
-    changes: [...state.changes], note: $("#note").value.trim(), area: state.area };
+    changes: [...state.changes].sort((a, b) => a - b), note: $("#note").value.trim(), area: state.area };
+}
+// Urgency rule. If in doubt, higher level. 0 = Can wait, 1 = This week, 2 = Today, go locally.
+function urgency(a) {
+  const warn = a.changes.some((i) => i >= 5);
+  if (warn && a.itch >= 7) return 2;
+  if (warn || a.itch >= 8) return 1;
+  return 0;
+}
+const WHY = [
+  "Itch is not high and you ticked no warning sign.",
+  "Itch is 8 or more, or you ticked a warning sign. Your dermatologist should look at it this week.",
+  "You ticked a warning sign together with itch 7 or more. A doctor near you should see this today.",
+];
+
+$("#next2").onclick = () => {
+  const a = answers(); state.level = urgency(a);
+  if (state.level === 2) buildToday(); else buildSummary();
+};
+
+function render(lang, a, withUrg) {
+  const t = T[lang];
+  const parts = [t.area.replace("{x}", t.areas[a.area]), t.scores.replace("{i}", a.itch).replace("{s}", a.sleep).replace("{t}", a.stress),
+    a.changes.length ? t.chg.replace("{x}", a.changes.map((i) => t.changes[i]).join(", ")) : t.noChg];
+  if (a.note) parts.push(t.note.replace("{x}", a.note));
+  parts.push(state.photo ? t.photo : t.noPhoto);
+  if (withUrg) parts.push(t.urg.replace("{x}", t.levels[state.level]));
+  parts.push(t.foot);
+  return parts.map(esc).join(" ");
+}
+
+function badge() {
+  const b = $("#urgBadge"); b.className = "urg l" + (state.level + 1); b.textContent = T.en.levels[state.level];
+  $("#urgWhy").textContent = WHY[state.level];
 }
 function buildSummary() {
-  const a = answers(); const last = memWeeks[memWeeks.length - 1];
-  const trend = last ? (a.itch < last.itch ? `down from ${last.itch}` : a.itch > last.itch ? `up from ${last.itch}` : "same as last week") : "first week saved";
-  $("#sumList").innerHTML = [
-    `Itching ${a.itch}/10 (${trend})`, `Sleep ${a.sleep}/10, stress ${a.stress}/10`,
-    a.changes.length ? `You noted: ${a.changes.join(", ").toLowerCase()}` : "No changes noted",
-    `Area: ${a.area.toLowerCase()}`,
-  ].map((t) => `<li>${t}</li>`).join("");
-  $("#sumPhoto").innerHTML = state.photo ? `<img src="${state.photo}" alt="" style="width:120px;height:90px;object-fit:cover;border-radius:12px">` : '<span class="small">No photo this week.</span>';
-  renderDoc(); show("s3");
+  const a = answers();
+  badge();
+  $("#sumEn").innerHTML = render("en", a, false);
+  $("#sumTr").innerHTML = render(state.lang, a, true);
+  $("#trLab").textContent = "In " + LANG_NAME[state.lang] + " for Dr. Claes · Automatic translation, original kept";
+  $("#sumPhoto").innerHTML = state.photo
+    ? `<img src="${state.photo}" alt="" style="width:120px;height:90px;object-fit:cover;border-radius:12px"><p class="small" style="margin-top:6px">Photo ready, stays on this device</p>`
+    : '<span class="small">No photo this week.</span>';
+  $("#sentMsg").textContent = ""; $("#saved").textContent = "";
+  show("s3");
 }
-function renderDoc() {
-  const a = answers(); const p = $("#tPhoto").checked, s = $("#tAns").checked, n = $("#tNote").checked;
-  const parts = [];
-  if (s) parts.push(`Itching ${a.itch}/10, sleep ${a.sleep}/10, stress ${a.stress}/10.` + (a.changes.length ? ` Patient noted: ${a.changes.join(", ").toLowerCase()}.` : ""));
-  if (n && a.note) parts.push(`Patient note: "${a.note.replace(/[<>&]/g, "")}"`);
-  if (p) parts.push(state.photo ? `1 photo (${a.area.toLowerCase()}).` : "No photo this week.");
-  $("#docView").innerHTML = `<div class="small" style="letter-spacing:.14em;font-weight:700">PREVIEW · WHAT DR. ROSSI GETS</div>
-    <p style="margin-top:8px;font-size:14.5px">${parts.length ? parts.join(" ") : "Nothing shared. Turn on at least one item."}</p>
-    <p class="small" style="margin-top:10px">Written from what the patient entered. Not a diagnosis.</p>`;
+
+function buildToday() {
+  const loc = CITY_LANG[state.city], name = LANG_NAME[loc];
+  $("#tel116").style.display = state.city === "Milan" ? "" : "none";
+  $("#erText").innerHTML = state.city === "Milan"
+    ? "Nearest emergency department (example): <b>Pronto Soccorso, Policlinico di Milano</b>"
+    : "Nearest emergency department: search on the map";
+  $("#showLocal").textContent = "Show my record in " + name;
+  $("#localRec").classList.add("hidden");
+  show("today");
 }
-["tPhoto", "tAns", "tNote"].forEach((id) => $("#" + id).addEventListener("change", renderDoc));
+$("#showLocal").onclick = () => {
+  const loc = CITY_LANG[state.city], box = $("#localRec");
+  box.innerHTML = `<div class="lab">${esc(LANG_NAME[loc])} · Automatic translation, original kept</div><p>${render(loc, answers(), true)}</p>`;
+  box.classList.remove("hidden");
+};
+$("#backToday").onclick = () => show("s2");
+$("#contToday").onclick = () => buildSummary();
 $("#back3").onclick = () => show("s2");
+
+$("#send").onclick = () => {
+  $("#sentMsg").textContent = "Demo only: nothing was sent. In a real app, Dr. Claes would receive this record in " + LANG_NAME[state.lang] + ", and could answer with written advice, a video call or a referral.";
+};
 $("#save").onclick = () => {
   const a = answers();
-  memWeeks.push({ itch: a.itch, sleep: a.sleep, date: new Date().toISOString().slice(0, 10) });
+  memWeeks.push({ itch: a.itch, sleep: a.sleep, stress: a.stress, date: new Date().toISOString().slice(0, 10) });
   const ok = store.set(memWeeks);
-  $("#saved").textContent = ok ? "Saved in this browser. See your progress on the right." : "Saved for this visit only (your browser blocks storage).";
+  $("#saved").textContent = ok ? "Saved in this browser. See your itch chart on the right." : "Saved for this visit only (your browser blocks storage).";
   drawChart();
 };
 
 // chart
 function drawChart() {
   const w = memWeeks.slice(-8), svg = $("#chart");
-  if (!w.length) { svg.innerHTML = ""; $("#chartTxt").textContent = "No weeks saved yet. Finish a check, or load Giulia's example."; return; }
+  if (!w.length) { svg.innerHTML = ""; $("#chartTxt").textContent = "No weeks saved yet. Finish a check, or load Léa's example."; return; }
   const X = (i) => (w.length === 1 ? 160 : 20 + i * (280 / (w.length - 1))), Y = (v) => 150 - v * 13;
   let g = "";
   [0, 5, 10].forEach((v) => (g += `<line x1="10" x2="310" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEE9FB"/><text x="0" y="${Y(v) + 4}" font-size="10" fill="#9C93C2">${v}</text>`));
@@ -227,10 +354,10 @@ function drawChart() {
   w.forEach((d, i) => (g += `<circle cx="${X(i)}" cy="${Y(d.itch)}" r="5" fill="${d.itch >= 8 ? "#FF5C8A" : "#7C4DFF"}" stroke="#fff" stroke-width="2"/>`));
   svg.innerHTML = g;
   const f = w[0].itch, l = w[w.length - 1].itch;
-  $("#chartTxt").textContent = w.length > 1 ? `Itching went from ${f} to ${l} over ${w.length} weeks.` : `First week saved: itching ${l}/10.`;
+  $("#chartTxt").textContent = w.length > 1 ? `Itch went from ${f} to ${l} over ${w.length} weeks.` : `First week saved: itch ${l}/10.`;
 }
 $("#example").onclick = () => {
-  memWeeks = [7, 8, 9, 6, 5, 4].map((v, i) => ({ itch: v, sleep: 10 - v, date: `example-${i + 1}` }));
+  memWeeks = [4, 5, 7, 8, 6, 5].map((v, i) => ({ itch: v, sleep: 10 - v, date: `example-${i + 1}` }));
   store.set(memWeeks); drawChart();
 };
 $("#clear").onclick = () => { memWeeks = []; store.set([]); drawChart(); $("#saved").textContent = ""; };
