@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CheckUp · your skin diary, shared with your dermatologist</title>
+<meta name="description" content="Student concept for L'Oréal Brandstorm 2027: a weekly photo and three questions, so your dermatologist sees what happens between two visits.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C4DFF'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="disclaimer"><div class="wrap"><b>Student project.</b> CheckUp is a concept made for L'Oréal Brandstorm 2027 (Politecnico di Milano). It is not a real product, not a medical device, and not affiliated with or endorsed by L'Oréal.</div></div>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#top">check<b>up</b></a>
+  <button class="menu" aria-label="Open menu" onclick="document.querySelector('.nav nav').classList.toggle('show')">Menu</button>
+  <nav>
+   <a href="#how">How it works</a>
+   <a href="#doctors">For dermatologists</a>
+   <a href="#privacy">Privacy</a>
+   <a href="#faq">FAQ</a>
+   <a class="btn primary" href="demo.html">Try the demo</a>
+  </nav>
+ </div>
+</header>
+
+<section class="dark hero" id="top" style="padding:0">
+ <div class="neon"></div>
+ <div class="wrap">
+  <div>
+   <div class="kicker">For people with eczema or acne</div>
+   <h1>Your skin has a story. Bring it to your dermatologist.</h1>
+   <p class="lead">A photo and three questions a week. Before your next visit, your doctor sees how your skin really changed, not just how it looks that day.</p>
+   <div class="ctas">
+    <a class="btn white" href="demo.html">Try your first check</a>
+    <a class="btn ghost" href="#doctors">I'm a dermatologist</a>
+   </div>
+   <div class="trust"><span>Data stays in the EU</span><span>No ads, no product sales</span><span>Free for patients</span></div>
+  </div>
+  <div class="hero-img">
+   <img src="img/ph_progress.webp" alt="CheckUp progress screen: photos of week 1 and week 6, itching going down">
+   <img src="img/ph_home.webp" alt="CheckUp home screen: this week's check, photo and three questions">
+  </div>
+ </div>
+</section>
+
+<section class="light" id="problem">
+ <div class="wrap split">
+  <div>
+   <div class="kicker">The problem</div>
+   <h2>"How was the last month?"<br>"Okay-ish."</h2>
+   <p class="lead">With a chronic skin condition, most of the story happens between two visits: the flare at 2 am, the new detergent, the exam week. By the time you see your dermatologist, you have to tell three months from memory in a few minutes.</p>
+   <p class="lead">In Italy, a non-urgent public dermatology visit can take months to get. CheckUp makes sure that time isn't lost.</p>
+  </div>
+  <div class="card" style="padding:30px">
+   <div style="font-size:56px;font-weight:800;color:var(--v);line-height:1">2.2B</div>
+   <p style="color:var(--ink);font-weight:600;margin-top:6px">people live with a skin problem worldwide</p>
+   <div style="font-size:40px;font-weight:800;color:var(--v);line-height:1;margin-top:26px">50%</div>
+   <p style="color:var(--ink);font-weight:600;margin-top:6px">of people with eczema struggle with a negative self-image</p>
+   <p class="small" style="margin-top:20px">Source: L'Oréal Brandstorm 2027 brief.</p>
+  </div>
+ </div>
+</section>
+
+<section id="how">
+ <div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>Two minutes a week, that's it</h2>
+  <div class="steps">
+   <div class="step"><img src="img/ph_photo.webp" alt="Guided photo screen" loading="lazy"><h3><span class="n">1</span>Photo</h3><p>The app guides angle and light, so this week's photo can be compared with last week's.</p></div>
+   <div class="step"><img src="img/ph_questions.webp" alt="Three questions screen" loading="lazy"><h3><span class="n">2</span>Three questions</h3><p>Itching, sleep, stress. Plus what changed: a new detergent, exams, cold weather.</p></div>
+   <div class="step"><img src="img/ph_progress.webp" alt="Progress screen" loading="lazy"><h3><span class="n">3</span>Progress</h3><p>You see your skin getting better. That's what keeps you going with the routine.</p></div>
+   <div class="step"><img src="img/ph_share.webp" alt="Share with your doctor screen" loading="lazy"><h3><span class="n">4</span>Share</h3><p>One tap before the visit. You decide what your dermatologist sees.</p></div>
+  </div>
+  <div style="margin-top:44px"><a class="btn primary" href="demo.html">Try the weekly check now</a></div>
+ </div>
+</section>
+
+<section class="dark" id="doctors">
+ <div class="neon" style="opacity:.6"></div>
+ <div class="wrap split" style="position:relative">
+  <div><img src="img/laptop.webp" alt="CheckUp dashboard for dermatologists: symptom timeline, comparable photos and a summary to review" loading="lazy"></div>
+  <div>
+   <div class="kicker">For dermatologists</div>
+   <h2>The whole story, before the patient walks in</h2>
+   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-6"/></svg></div><div><h3>Timeline</h3><p>Flares, itch and sleep since the last visit, with what the patient noted.</p></div></div>
+   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div><div><h3>Comparable photos</h3><p>Same angle, same light, week after week. Flares are marked.</p></div></div>
+   <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><div><h3>Summary to review</h3><p>Prepared only from what the patient entered. You check it and you decide.</p></div></div>
+   <p class="lead" style="font-size:15px">You invite your patients with a QR card at the visit. The dashboard works next to your current software, with PDF export.</p>
+  </div>
+ </div>
+</section>
+
+<section class="light" id="privacy">
+ <div class="wrap">
+  <div class="kicker">Our promises</div>
+  <h2>What CheckUp will never do</h2>
+  <div class="cards">
+   <div class="card"><div class="x">&#10005;</div><h3>Make a diagnosis</h3><p>Only your doctor diagnoses and prescribes. If something looks worrying, the app tells you to call them.</p></div>
+   <div class="card"><div class="x">&#10005;</div><h3>Sell you products</h3><p>No product suggestions in the app. Your routine comes from your doctor, whatever the brand.</p></div>
+   <div class="card"><div class="x">&#10005;</div><h3>Share without consent</h3><p>Only your own dermatologist can see what you choose to share. No ads. Stop sharing anytime.</p></div>
+   <div class="card"><div class="x">&#10005;</div><h3>Work only on light skin</h3><p>Built to be tested on all skin types (phototypes I to VI) with dermatologists.</p></div>
+  </div>
+  <div class="open">
+   <span class="pill">Free for patients and doctors</span><span class="pill">Works on cheap phones, low data</span><span class="pill">Several languages and voice notes</span><span class="pill">Pharmacists can help you sign up</span>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="kicker">FAQ</div>
+  <h2>Questions people ask</h2>
+  <div style="margin-top:30px">
+   <details><summary>Is CheckUp a real app?</summary><p>Not yet. It is a student concept for L'Oréal Brandstorm 2027. The <a href="demo.html">demo</a> works in your browser so you can see the idea, but it does not send anything to a doctor.</p></details>
+   <details><summary>Does the app tell me what I have?</summary><p>No. CheckUp never makes a diagnosis. It keeps a diary of your skin and shares it with your dermatologist, who decides. If you report warning signs, it tells you to call your doctor.</p></details>
+   <details><summary>Who can see my photos?</summary><p>Only the dermatologist who invited you, and only what you choose to share. In the demo, your photo never leaves your browser.</p></details>
+   <details><summary>Why is it free?</summary><p>In our proposal, L'Oréal Dermatological Beauty pays for it, like other programmes it runs for dermatologists. In return the app sells nothing: no ads and no product suggestions.</p></details>
+   <details><summary>Which conditions does it cover?</summary><p>We start with eczema (atopic dermatitis) and acne, for people already followed by a dermatologist. Other conditions would come later.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="dark cta" style="padding:80px 0">
+ <div class="neon"></div>
+ <div class="wrap">
+  <div><div class="kicker">Two minutes</div><h2 style="max-width:620px">Try a weekly check and see what your doctor would get</h2></div>
+  <a class="btn white" href="demo.html">Open the demo</a>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><div class="logo" style="color:#fff">check<b style="color:var(--lav)">up</b></div>
+  <p style="margin-top:10px">Student concept for L'Oréal Brandstorm 2027, Strategy &amp; Marketing course, Politecnico di Milano. Not a real product, not a medical device, not affiliated with L'Oréal. Giulia, Dr. Rossi and all patients shown are fictional. Skin images are computer-generated.</p></div>
+  <div><a href="#how">How it works</a><br><a href="#doctors">For dermatologists</a><br><a href="#privacy">Privacy</a><br><a href="demo.html">Demo</a></div>
+ </div>
+</footer>
+</body>
+</html>
